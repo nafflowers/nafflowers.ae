@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naf Flowers</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background:#faf7f8; color:#333; }
+    header { background:linear-gradient(135deg,#5a1f32,#8b3a4f); color:white; padding:40px 20px; text-align:center; }
+    header h1 { font-size:44px; margin:0; letter-spacing:3px; font-weight:700; }
+    .container { padding:40px 20px; max-width:1100px; margin:auto; }
+    h2 { text-align:center; margin-bottom:30px; font-size:28px; }
+    .categories { display:flex; justify-content:center; gap:15px; flex-wrap:wrap; margin-bottom:40px; }
+    .cat { background:white; padding:10px 20px; border-radius:30px; box-shadow:0 4px 10px rgba(0,0,0,0.08); font-weight:600; }
+    .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:25px; }
+    .card { background:white; border-radius:16px; padding:18px; box-shadow:0 8px 20px rgba(0,0,0,0.12); transition:transform 0.3s; }
+    .card:hover { transform:translateY(-6px); }
+    .card img { width:100%; border-radius:14px; }
+    .card h3 { margin:15px 0 8px; }
+    .price { color:#7b2d43; font-weight:bold; font-size:18px; }
+    .order-btn { display:block; margin-top:12px; background:#7b2d43; color:white; text-align:center; padding:12px; border-radius:8px; text-decoration:none; font-weight:600; }
+    .info { background:white; padding:30px; border-radius:18px; box-shadow:0 6px 16px rgba(0,0,0,0.1); margin-top:50px; }
+    footer { background:#2b2b2b; color:white; text-align:center; padding:25px; margin-top:60px; }
+    .social a { color:white; margin:0 10px; text-decoration:none; font-weight:600; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Naf Flowers</h1>
+  <p>Luxury Floral Boutique • Same-Day Delivery Across UAE</p>
+  <span style="display:inline-block;margin-top:15px;padding:8px 18px;background:#d4af37;color:#5a1f32;border-radius:20px;font-weight:700;">Same-Day Delivery Available</span>
+  <div style="margin-top:20px;">
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ar')">AR</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="info">
+      <h2>Order Notes</h2>
+      <label><strong>Card Message</strong></label><br>
+      <textarea id="cardMsg" placeholder="Write your message here..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin:10px 0;"></textarea>
+      <label><strong>Preferred Delivery Time</strong></label><br>
+      <input id="deliveryTime" type="time" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-top:10px;">
+      <p style="margin-top:10px;font-size:14px;color:#555;">These details will be included automatically in WhatsApp</p>
+    </div>
+
+
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200" alt="Rose Bouquet">
+      <h3>Rose Bouquet</h3>
+      <p class="price">AED 150</p>
+      <a class="order-btn" href="javascript:orderNow('PRODUCT_NAME')">Order via WhatsApp</a>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200" alt="Sunflower Arrangement">
+      <h3>Sunflower Arrangement</h3>
+      <p class="price">AED 120</p>
+      <a class="order-btn" href="javascript:orderNow('PRODUCT_NAME')">Order via WhatsApp</a>
+    </div>
+
+    <div class="card">
+      <img src="https://via.placeholder.com/300x200" alt="Mixed Flowers">
+      <h3>Mixed Flowers</h3>
+      <p class="price">AED 180</p>
+      <a class="order-btn" href="javascript:orderNow('PRODUCT_NAME')">Order via WhatsApp</a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Naf Flowers | Order Online Anytime</p>
+  <div class="social">
+    <a href="https://instagram.com/nafflowers" target="_blank">Instagram</a> |
+    <a href="https://maps.google.com" target="_blank">Google Map</a>
+  </div>
+  <h3 style="margin-top:30px;">Follow Us on Instagram</h3>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+    <img src="https://via.placeholder.com/120" />
+    <img src="https://via.placeholder.com/120" />
+    <img src="https://via.placeholder.com/120" />
+  </div>
+  <p style="margin-top:20px;">Custom Domain Ready: <strong>nafflowers.ae</strong></p>
+</footer>
+
+<script>
+function orderNow(product){
+  const msg = document.getElementById('cardMsg').value;
+  const time = document.getElementById('deliveryTime').value;
+  let text = `Hello Naf Flowers,%0AI would like to order: ${product}%0ACard Message: ${msg}%0ADelivery Time: ${time}`;
+  window.open(`https://wa.me/971562900554?text=${text}`,'_blank');
+}
+function setLang(lang){
+  if(lang==='ar'){
+    document.body.dir='rtl';
+    alert('Arabic version placeholder – content can be translated next');
+  } else {
+    document.body.dir='ltr';
+  }
+}
+</script>
+
+</body>
+</html>
